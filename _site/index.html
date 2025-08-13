@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VR Recipes — Cook Inside the Recipe</title>
+  <meta name="description" content="VR Recipes is a cooking app that lets you step into immersive, guided recipes. Sign up to get launch updates." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['ui-sans-serif', 'system-ui', 'Segoe UI', 'Roboto', 'Inter', 'Helvetica Neue', 'Arial', 'Noto Sans', 'sans-serif'],
+            body: ['Inter', 'ui-sans-serif', 'system-ui']
+          },
+          colors: {
+            brand: {
+              50: '#f2fbff',
+              100: '#e6f6ff',
+              200: '#cdeaff',
+              300: '#a4d7ff',
+              400: '#6fbaff',
+              500: '#3a97ff',
+              600: '#1d76f2',
+              700: '#175bd0',
+              800: '#154aa6',
+              900: '#133f85'
+            }
+          },
+          boxShadow: {
+            'glow': '0 0 0 6px rgb(58 151 255 / 0.15)'
+          },
+          backgroundImage: {
+            'grid': 'radial-gradient(circle at 1px 1px, rgba(255,255,255,0.18) 1px, transparent 1px)'
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-950 text-slate-100 font-body antialiased">
+  <!-- Nav -->
+  <header class="relative z-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between py-5">
+        <a href="#" class="flex items-center gap-3 group">
+          <span class="relative inline-flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-brand-400 via-brand-600 to-brand-800 shadow-lg">
+            <!-- VR Headset Icon -->
+            <svg viewBox="0 0 24 24" fill="none" class="h-5 w-5 text-white/95">
+              <path d="M4 10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v1a5 5 0 0 1-5 5h-1.5l-.7 1.4a2 2 0 0 1-3.6 0L7.8 16H7a5 5 0 0 1-5-5v-1Z" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M8 10h2m4 0h2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="text-lg font-semibold tracking-tight">VR Recipes</span>
+        </a>
+        <nav class="hidden md:flex items-center gap-8 text-sm text-slate-300">
+          <a href="#features" class="hover:text-white">Features</a>
+          <a href="#how-it-works" class="hover:text-white">How it works</a>
+          <a href="#faq" class="hover:text-white">FAQ</a>
+          <a href="#signup" class="inline-flex items-center rounded-xl bg-white/10 px-4 py-2 font-medium text-white backdrop-blur hover:bg-white/20">Get updates</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+  
+  
+<!-- Hero -->
+  <section class="relative overflow-hidden">
+    <div class="absolute inset-0 -z-10 opacity-40 [mask-image:radial-gradient(ellipse_at_center,white,transparent_70%)]">
+      <div class="absolute -top-24 left-1/2 h-[700px] w-[700px] -translate-x-1/2 rounded-full bg-gradient-to-tr from-brand-500 via-purple-500 to-fuchsia-500 blur-3xl"></div>
+      <div class="absolute inset-0 bg-grid bg-[size:16px_16px]"></div>
+    </div>
+
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-10 pb-20">
+      <div class="grid items-center gap-10 lg:grid-cols-2">
+        <div>
+          <span class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs text-white/80 shadow-inner">
+            <span class="inline-block h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+            Coming soon on Quest, Vision Pro & more
+          </span>
+          <h1 class="mt-5 text-4xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+            Step <span class="bg-gradient-to-r from-brand-300 via-white to-fuchsia-300 bg-clip-text text-transparent">inside</span> the recipe.
+          </h1>
+          <p class="mt-5 max-w-xl text-base/7 text-slate-300">
+            VR Recipes turns cooking into an immersive adventure. See 1:1 scale ingredients, follow hand-tracked steps, and learn techniques with spatial guidance—right in your kitchen.
+          </p>
+
+          <!-- Signup Form -->
+          <div id="signup" class="mt-8 w-full max-w-md">
+            <iframe
+              src="https://subscribe-forms.beehiiv.com/b06bdbe0-45d1-40a1-b925-34d62cbda437"
+              data-test-id="beehiiv-embed"
+              height="52"
+              frameborder="0"
+              scrolling="no"
+              class="w-full rounded-xl"
+              loading="lazy"
+            ></iframe>
+          </div>
+
+          <p class="mt-3 text-xs text-slate-400">No spam. Just one email when we launch.</p>
+        </div>
+
+        <!-- Mock Preview -->
+        <div class="relative">
+          <div class="relative mx-auto w-full max-w-xl rounded-2xl border border-white/10 bg-white/5 p-3 shadow-2xl ring-1 ring-white/10 backdrop-blur">
+            <div class="aspect-[16/10] w-full rounded-xl bg-gradient-to-br from-slate-800 via-slate-900 to-black p-4">
+              <div class="flex h-full w-full items-center justify-center rounded-lg border border-white/10 bg-black/20">
+                <div class="text-center">
+                  <div class="mx-auto mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-white/10">
+                    <svg viewBox="0 0 24 24" fill="none" class="h-6 w-6 text-white/90">
+                      <path d="M12 3v4m0 10v4M3 12h4m10 0h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                      <circle cx="12" cy="12" r="5.25" stroke="currentColor" stroke-width="1.5"/>
+                    </svg>
+                  </div>
+                  <h3 class="text-lg font-semibold">Spatial Step Overlay</h3>
+                  <p class="mt-1 text-sm text-slate-300">A floating guide shows prep, cook, and plating in your space.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="pointer-events-none absolute -right-8 -top-8 hidden rotate-6 md:block">
+            <span class="rounded-xl bg-emerald-400/10 px-3 py-1 text-xs font-medium text-emerald-300 ring-1 ring-inset ring-emerald-400/30">Prototype Preview</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<!-- Logos / Trust -->
+  <section class="border-y border-white/10 bg-white/5">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8">
+      <p class="text-center text-sm text-slate-400">Built by cooks & creators from the XR community</p>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20">
+    <div class="mx-auto max-w-2xl text-center">
+      <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Why you'll love it</h2>
+      <p class="mt-3 text-slate-300">Learning to cook is easier when the recipe surrounds you. These features make that magic happen.</p>
+    </div>
+
+    <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <!-- Feature card -->
+      <div class="rounded-2xl border border-white/10 bg-white/5 p-6">
+        <div class="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brand-500/15">
+          <svg viewBox="0 0 24 24" fill="none" class="h-5 w-5 text-brand-300">
+            <path d="M4 12h16M12 4v16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3 class="text-lg font-semibold">Hand‑tracked guidance</h3>
+        <p class="mt-1 text-sm text-slate-300">Ghosted hands and arrows show knife angles, stirring paths, and timing in 3D.</p>
+      </div>
+
+      <div class="rounded-2xl border border-white/10 bg-white/5 p-6">
+        <div class="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-fuchsia-500/15">
+          <svg viewBox="0 0 24 24" fill="none" class="h-5 w-5 text-fuchsia-300">
+            <path d="M12 3l2.5 6H21l-5 3.9L17.5 21 12 17.5 6.5 21 8 12.9 3 9h6.5L12 3z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="text-lg font-semibold">1:1 scale ingredients</h3>
+        <p class="mt-1 text-sm text-slate-300">Compare sizes in AR to nail cuts, portions, and bakeware before you start.</p>
+      </div>
+
+      <div class="rounded-2xl border border-white/10 bg-white/5 p-6">
+        <div class="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/15">
+          <svg viewBox="0 0 24 24" fill="none" class="h-5 w-5 text-emerald-300">
+            <path d="M4 6h16v12H4z" stroke="currentColor" stroke-width="1.5"/><path d="M8 10h8M8 14h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3 class="text-lg font-semibold">Voice & glance steps</h3>
+        <p class="mt-1 text-sm text-slate-300">Hands are busy—advance steps with your voice or a quick gaze dwell.</p>
+      </div>
+
+      <div class="rounded-2xl border border-white/10 bg-white/5 p-6">
+        <div class="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-500/15">
+          <svg viewBox="0 0 24 24" fill="none" class="h-5 w-5 text-indigo-300">
+            <path d="M12 3v6l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="12" cy="12" r="8.25" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <h3 class="text-lg font-semibold">Smart timing</h3>
+        <p class="mt-1 text-sm text-slate-300">Auto‑timers stack for multi‑step recipes with ambient progress rings.</p>
+      </div>
+
+      <div class="rounded-2xl border border-white/10 bg-white/5 p-6">
+        <div class="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-rose-500/15">
+          <svg viewBox="0 0 24 24" fill="none" class="h-5 w-5 text-rose-300">
+            <path d="M12 8a4 4 0 0 1 4 4v6H8v-6a4 4 0 0 1 4-4Z" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M10 8V6a2 2 0 1 1 4 0v2" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <h3 class="text-lg font-semibold">Food‑safe mode</h3>
+        <p class="mt-1 text-sm text-slate-300">Big, washable UI with high contrast and hands‑free controls.</p>
+      </div>
+
+      <div class="rounded-2xl border border-white/10 bg-white/5 p-6">
+        <div class="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-amber-500/15">
+          <svg viewBox="0 0 24 24" fill="none" class="h-5 w-5 text-amber-300">
+            <path d="M6 8h12M6 12h8M6 16h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3 class="text-lg font-semibold">Creator recipes</h3>
+        <p class="mt-1 text-sm text-slate-300">Follow top chefs and creators; publish spatial recipes of your own.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section id="how-it-works" class="bg-white/5">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20">
+      <div class="mx-auto max-w-2xl text-center">
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">How it works</h2>
+        <p class="mt-3 text-slate-300">From headset on to dinner served in three simple steps.</p>
+      </div>
+
+      <div class="mt-12 grid gap-6 md:grid-cols-3">
+        <div class="relative rounded-2xl border border-white/10 bg-white/5 p-6">
+          <span class="absolute -top-3 left-6 inline-flex h-8 w-8 items-center justify-center rounded-full bg-brand-600 text-sm font-bold">1</span>
+          <h3 class="text-lg font-semibold">Pick a recipe</h3>
+          <p class="mt-1 text-sm text-slate-300">Browse a library curated for VR with prep time, difficulty, and dietary tags.</p>
+        </div>
+        <div class="relative rounded-2xl border border-white/10 bg-white/5 p-6">
+          <span class="absolute -top-3 left-6 inline-flex h-8 w-8 items-center justify-center rounded-full bg-brand-600 text-sm font-bold">2</span>
+          <h3 class="text-lg font-semibold">Place your station</h3>
+          <p class="mt-1 text-sm text-slate-300">Map your counter once. We adapt instructions to your space and tools.</p>
+        </div>
+        <div class="relative rounded-2xl border border-white/10 bg-white/5 p-6">
+          <span class="absolute -top-3 left-6 inline-flex h-8 w-8 items-center justify-center rounded-full bg-brand-600 text-sm font-bold">3</span>
+          <h3 class="text-lg font-semibold">Cook with spatial cues</h3>
+          <p class="mt-1 text-sm text-slate-300">Follow in‑air prompts, timers, and technique overlays until you plate.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Email capture (CTA) -->
+  <section class="relative">
+    <div class="absolute inset-0 -z-10 opacity-40 [mask-image:radial-gradient(ellipse_at_center,white,transparent_70%)]">
+      <div class="absolute left-1/2 top-1/2 h-[600px] w-[600px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-tr from-fuchsia-500 via-brand-500 to-cyan-500 blur-3xl"></div>
+    </div>
+
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20">
+      <div class="mx-auto max-w-2xl text-center">
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Be first to try VR Recipes</h2>
+        <p class="mt-3 text-slate-300">Join the waitlist for early access and creator tools. We’ll email only when there’s something delicious.</p>
+
+        <div class="mx-auto mt-8 w-full max-w-xl">
+  <iframe
+    src="https://subscribe-forms.beehiiv.com/b06bdbe0-45d1-40a1-b925-34d62cbda437"
+    data-test-id="beehiiv-embed"
+    width="100%"
+    height="52"
+    frameborder="0"
+    scrolling="no"
+    class="w-full rounded-xl"
+    loading="lazy"
+  ></iframe>
+</div>
+        <p class="mt-2 text-xs text-slate-400">By subscribing you agree to receive product updates. Unsubscribe anytime.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20">
+    <div class="mx-auto max-w-2xl text-center">
+      <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Frequently asked</h2>
+      <p class="mt-3 text-slate-300">The top questions we get before launch.</p>
+    </div>
+
+    <div class="mx-auto mt-10 max-w-3xl divide-y divide-white/10 rounded-2xl border border-white/10 bg-white/5">
+      <details class="group p-6 open:bg-white/5">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-base font-medium text-white/90">
+          Which headsets will you support at launch?
+          <span class="transition group-open:rotate-45">+</span>
+        </summary>
+        <p class="mt-3 text-sm text-slate-300">We’re targeting Meta Quest and Apple Vision Pro first, with plans for SteamVR shortly after.</p>
+      </details>
+      <details class="group p-6 open:bg-white/5">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-base font-medium text-white/90">
+          Will there be free recipes?
+          <span class="transition group-open:rotate-45">+</span>
+        </summary>
+        <p class="mt-3 text-sm text-slate-300">Yes—core recipes are free. Creator packs and premium courses will be optional.</p>
+      </details>
+      <details class="group p-6 open:bg-white/5">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-base font-medium text-white/90">
+          Can I submit my own recipes?
+          <span class="transition group-open:rotate-45">+</span>
+        </summary>
+        <p class="mt-3 text-sm text-slate-300">We’ll launch with a creator portal to author and publish spatial recipes.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/10">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
+      <div class="flex flex-col items-center justify-between gap-6 sm:flex-row">
+        <p class="text-sm text-slate-400">&copy; 2025 VR Recipes. All rights reserved.</p>
+        <div class="flex items-center gap-6 text-sm text-slate-400">
+          <a href="#" class="hover:text-white">Privacy</a>
+          <a href="#" class="hover:text-white">Terms</a>
+          <a href="#signup" class="inline-flex items-center rounded-lg bg-white/10 px-3 py-1.5 text-white hover:bg-white/20">Join waitlist</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+ <script async src="https://subscribe-forms.beehiiv.com/embed.js"></script>
+</body>
+</html>
